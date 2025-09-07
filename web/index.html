@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Analytics</title>
+  <!-- ✅ use relative paths -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hero">
+    <header>
+      <h1>📊 Stock Analytics Dashboard</h1>
+    </header>
+
+    <!-- ✅ relative path for image -->
+    <img src="analytics.png" alt="Stock Analytics Visual" class="banner-image" />
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search for a company by name or code"
+        aria-label="Search company"
+      />
+      <button id="searchButton" aria-label="Search">Search</button>
+    </div>
+
+    <div class="examples">
+      <p>For Example:</p>
+      <div class="example-buttons">
+        <button onclick="fetchCompanyData('HDFCBANK')">HDFC Bank</button>
+        <button onclick="fetchCompanyData('TCS')">TCS</button>
+        <button onclick="fetchCompanyData('INFY')">Infosys</button>
+        <button onclick="fetchCompanyData('WIPRO')">Wipro</button>
+        <button onclick="fetchCompanyData('SBILIFE')">SBI Life Insurance</button>
+      </div>
+    </div>
+
+    <div id="companyData" class="card p-3 mt-4"></div>
+    <div id="compareData" class="card p-3 mt-4" style="display:none;">
+      <h3>Company Comparison</h3>
+      <p>Comparison feature coming soon...</p>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- ✅ relative path for script -->
+  <script src="script.js"></script>
+
+  <script>
+    document.getElementById('searchButton').addEventListener('click', () => {
+      const query = document.getElementById('searchInput').value.trim();
+      if (query !== '') {
+        fetchCompanyData(query.toUpperCase());
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('searchButton').click();
+      }
+    });
+
+    function compareCompanies() {
+      document.getElementById('compareData').style.display = 'block';
+      document.getElementById('companyData').style.display = 'none';
+    }
+
+    function runProject() {
+      alert('Project run initiated for 100 companies!');
+    }
+  </script>
+</body>
+</html>
